@@ -15,7 +15,7 @@
 ```
 ### CSS:  
 ```
-  .updateImg{
+  .updateImg{  //半透明灰遮罩层
     background: rgba($color: #000000, $alpha: 0.5);
     width: 100%;
     height: 100%;
@@ -23,7 +23,7 @@
     top: 0;
     left: 0;
     z-index: 3001;
-    .update_center{
+    .update_center{  //白底弹框
       width:900px;
       height:600px;
       background:rgba(255,255,255,1);
@@ -34,7 +34,7 @@
       margin-left: -450px;
       margin-top: -300px;
       z-index: 100;
-      .title{
+      .title{  //标题
         font-size:16px;
         color: #333333;
         border-bottom: 1px solid #f5f5f5;
@@ -43,19 +43,19 @@
         padding-left: 33px;
         margin: 0;
       }
-      .left{
+      .left{  //左部
         width: 129px;
         height: 500px;
         float: left;
         border-right: 1px solid #f5f5f5;
       }
-      .right{
+      .right{  //右部
         width: 730px;
         height: 430px;
         float: left;
         position: relative;
       }
-      .bottom{
+      .bottom{  //底部
         width: 900px;
         height: 50px;
         border-top: 1px solid #f5f5f5;
