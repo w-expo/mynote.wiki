@@ -1,0 +1,59 @@
+### 描述：
+* quill插件的引用
+* quill上传图片的改写——自定义触发的事件
+* 注意：data中toolbar里this.quill的写法，在methods中应为this.$refs.myQuillEditor.quill
+
+### 1. HTML
+```
+<div @click="qlImgUpdate()" id="qlImgUpdate" ref="qlImgUpdate"></div>
+<quill-editor
+   v-model="content"  //未用到
+   ref="myQuillEditor"
+   style="height: 500px;"
+   :options="quillOption">
+</quill-editor>
+```
+### 2. JS
+#### 2.1. 引入
+```
+import { quillEditor } from "vue-quill-editor";
+import "quill/dist/quill.core.css";
+import "quill/dist/quill.snow.css";
+import "quill/dist/quill.bubble.css";
+
+export default {
+  components: {
+    quillEditor
+  },
+  data() {   
+    return {
+      quillOption: {
+        placeholder: '',
+        theme: 'snow', 
+        modules: {
+            toolbar: {
+                container: toolOptions,  // 工具栏选项，本文未粘贴
+                // 事件重写
+                handlers: {
+                  image: function image() {
+                    // 点击上传图片按钮，将触发操作改为id=lImgUpdate的事件
+                    document.querySelector('#qlImgUpdate').click()
+                  }
+                }  
+            }
+         }
+      },
+   }
+}
+```
+#### 2.2. 选择图片后，将图片插入光标位置
+```
+    updateSubmit: function(fourData) {
+        this.isUpdate = false;
+        let url = this.$store.state.app.url + fourData[0].url
+        // 以下是重点
+        let length = this.$refs.myQuillEditor.quill.getSelection(true).index; //获取光标位置
+        this.$refs.myQuillEditor.quill.insertEmbed(length, 'image', url); //插入图片
+        this.$refs.myQuillEditor.quill.setSelection(length + 1) //光标位置后移
+    },
+```
