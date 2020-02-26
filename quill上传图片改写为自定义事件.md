@@ -1,7 +1,6 @@
 ### 描述：
 * quill插件的引用
 * quill上传图片的改写——自定义触发的事件
-* 注意：data中toolbar里this.quill的写法，在methods中应为this.$refs.myQuillEditor.quill
 
 ### 1. HTML
 ```
@@ -57,3 +56,7 @@ export default {
         this.$refs.myQuillEditor.quill.setSelection(length + 1) //光标位置后移
     },
 ```
+
+### 其他：
+* quill自定义上传的方法参考：https://www.cnblogs.com/wzfwaf/p/11195678.html
+* 要注意：this的不同，所以在data里toolbar的this.quill，在methods中写法应为this.$refs.myQuillEditor.quill
