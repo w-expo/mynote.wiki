@@ -32,7 +32,12 @@ export default {
         theme: 'snow', 
         modules: {
             toolbar: {
-                container: toolOptions,  // 工具栏选项，本文未粘贴
+                // container为工具栏，可自行配置
+                container: [
+                  [{'size': ['small', false, 'large', 'huge']}],
+                  [{'align': []}],
+                  ['link', 'image', 'video']
+                ],  
                 // 事件重写
                 handlers: {
                   image: function image() {
