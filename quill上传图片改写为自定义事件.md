@@ -1,6 +1,7 @@
 ### 描述：
 * quill插件的引用
-* quill上传图片的改写——自定义触发的事件
+* quill上传图片的改写——自定义其触发的事件
+* 此改写是为了实现选择自己服务器上的图片，而不是上传图片生成base64
 
 ### 1. HTML
 ```
@@ -58,5 +59,5 @@ export default {
 ```
 
 ### 其他：
-* quill自定义上传的方法参考：https://www.cnblogs.com/wzfwaf/p/11195678.html
-* 要注意：this的不同，所以在data里toolbar的this.quill，在methods中写法应为this.$refs.myQuillEditor.quill
+* quill自定义图片直接上传到服务器的方法参考：https://www.cnblogs.com/wzfwaf/p/11195678.html
+* 要注意：this的不同，所以在data中toolbar的this.quill，在methods中写法应为this.$refs.myQuillEditor.quill
