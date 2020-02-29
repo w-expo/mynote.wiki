@@ -65,10 +65,10 @@ export default {
 
 ### 其他：
 * quill自定义图片直接上传到服务器的方法参考：https://www.cnblogs.com/wzfwaf/p/11195678.html
-* 要注意：this的不同，所以在data中toolbar的**this.quill**，在methods中写法应为**this.$refs.myQuillEditor.quill**
+* 要注意：this的不同，所以在data中toolbar的this.quill，在methods中写法应为this.$refs.myQuillEditor.quill
 
 ### 自定义视频：
 * 参考https://blog.csdn.net/qq_43526066/article/details/99723890
-* 要注意：import * as Quill from 'quill'要改为**const Quill = require('quill');**
+* 要注意：import * as Quill from 'quill'要改为const Quill = require('quill');
 
 ***
