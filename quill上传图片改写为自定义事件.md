@@ -70,5 +70,23 @@ export default {
 ### 自定义视频：
 * 参考https://blog.csdn.net/qq_43526066/article/details/99723890
 * 要注意：import * as Quill from 'quill'要改为const Quill = require('quill');
-
-***
+* 其中可再setAttribute一些属性，如下：
+```
+  static create (value) {
+    const node = super.create(value)
+    // 添加video标签所需的属性
+    node.setAttribute('controls', 'controls')   // 控制播放器
+    node.setAttribute('type', 'video/mp4')
+    node.setAttribute('style', 'object-fit:fill;width: 100%;')
+    node.setAttribute('preload', 'auto')    // auto - 当页面加载后载入整个视频  meta - 当页面加载后只载入元数据  none - 当页面加载后不载入视频
+    node.setAttribute('webkit-playsinline', 'true') // 兼容ios 不全屏播放
+    node.setAttribute('playsinline', 'true')
+    node.setAttribute('x-webkit-airplay', 'allow')
+    // node.setAttribute('x5-video-player-type', 'h5') // 启用H5播放器,是wechat安卓版特性
+    node.setAttribute('x5-video-orientation', 'portraint') // 竖屏播放 声明了h5才能使用  播放器支付的方向，landscape横屏，portraint竖屏，默认值为竖屏
+    node.setAttribute('x5-playsinline', 'true') // 兼容安卓 不全屏播放
+    node.setAttribute('x5-video-player-fullscreen', 'true')    // 全屏设置，设置为 true 是防止横屏
+    node.setAttribute('src', this.sanitize(value))
+    return node
+  }
+```
